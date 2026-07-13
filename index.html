@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Visualization Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-chart-simple"></i>
+
+            <h2>DataViz</h2>
+
+        </div>
+
+        <ul>
+
+            <li class="active">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </li>
+
+            <li>
+                <i class="fa-solid fa-chart-column"></i>
+                Analytics
+            </li>
+
+            <li>
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </li>
+
+            <li>
+                <i class="fa-solid fa-users"></i>
+                Customers
+            </li>
+
+            <li>
+                <i class="fa-solid fa-box"></i>
+                Products
+            </li>
+
+            <li>
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- ================= NAVBAR ================= -->
+
+        <header class="topbar">
+
+            <div class="left">
+
+                <h1>Data Visualization Dashboard</h1>
+
+                <p>Monitor your business performance in real time.</p>
+
+            </div>
+
+            <div class="right">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text" placeholder="Search...">
+
+                </div>
+
+                <button id="themeBtn">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+                <div class="notification">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                    <span>4</span>
+
+                </div>
+
+                <div class="profile">
+
+                    <img src="https://i.pravatar.cc/50" alt="Profile">
+
+                    <div>
+
+                        <h4>Admin</h4>
+
+                        <small>Data Analyst</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ================= DASHBOARD CARDS ================= -->
+
+        <section class="cards">
+
+            <div class="card blue">
+
+                <div>
+
+                    <h4>Total Sales</h4>
+
+                    <h2 id="salesValue">₹95,000</h2>
+
+                    <p>▲ +15% This Month</p>
+
+                </div>
+
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+            </div>
+
+            <div class="card green">
+
+                <div>
+
+                    <h4>Total Users</h4>
+
+                    <h2 id="usersValue">2,450</h2>
+
+                    <p>▲ +12% Growth</p>
+
+                </div>
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <div class="card orange">
+
+                <div>
+
+                    <h4>Orders</h4>
+
+                    <h2 id="ordersValue">890</h2>
+
+                    <p>▲ +8% Increase</p>
+
+                </div>
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </div>
+
+            <div class="card purple">
+
+                <div>
+
+                    <h4>Revenue</h4>
+
+                    <h2 id="revenueValue">₹4.8L</h2>
+
+                    <p>▲ +18% Profit</p>
+
+                </div>
+
+                <i class="fa-solid fa-wallet"></i>
+
+            </div>
+
+        </section>
+
+        <!-- ================= CHART SECTION STARTS BELOW ================= -->
+                 <!-- ================= CHARTS ================= -->
+
+        <section class="charts">
+
+            <!-- Sales Analytics -->
+
+            <div class="chart-card large">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Sales Analytics</h2>
+                        <p>Monthly Sales Performance</p>
+                    </div>
+
+                    <select>
+
+                        <option>2026</option>
+                        <option>2025</option>
+                        <option>2024</option>
+
+                    </select>
+
+                </div>
+
+                <canvas id="barChart"></canvas>
+
+            </div>
+
+            <!-- Visitors -->
+
+            <div class="chart-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>Website Visitors</h2>
+
+                        <p>Last 7 Days</p>
+
+                    </div>
+
+                </div>
+
+                <canvas id="lineChart"></canvas>
+
+            </div>
+
+        </section>
+
+        <!-- ================= SECOND ROW ================= -->
+
+        <section class="charts second-row">
+
+            <!-- Pie Chart -->
+
+            <div class="chart-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>Product Categories</h2>
+
+                        <p>Current Distribution</p>
+
+                    </div>
+
+                </div>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+            <!-- Doughnut -->
+
+            <div class="chart-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>Revenue Sources</h2>
+
+                        <p>Current Year</p>
+
+                    </div>
+
+                </div>
+
+                <canvas id="doughnutChart"></canvas>
+
+            </div>
+
+        </section>
+
+        <!-- ================= QUICK REPORT ================= -->
+
+        <section class="report-cards">
+
+            <div class="report-card">
+
+                <i class="fa-solid fa-arrow-trend-up"></i>
+
+                <h3>Sales Growth</h3>
+
+                <h1>+25%</h1>
+
+                <p>Compared to last month</p>
+
+            </div>
+
+            <div class="report-card">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                <h3>New Customers</h3>
+
+                <h1>420</h1>
+
+                <p>Registered this month</p>
+
+            </div>
+
+            <div class="report-card">
+
+                <i class="fa-solid fa-box-open"></i>
+
+                <h3>Products Sold</h3>
+
+                <h1>1,250</h1>
+
+                <p>Across all categories</p>
+
+            </div>
+
+            <div class="report-card">
+
+                <i class="fa-solid fa-star"></i>
+
+                <h3>Customer Rating</h3>
+
+                <h1>4.9★</h1>
+
+                <p>Average satisfaction score</p>
+
+            </div>
+
+        </section>
+
+        <!-- ================= PART 1B-2 CONTINUES BELOW ================= -->
+                 <!-- ================= RECENT SALES TABLE ================= -->
+
+        <section class="table-section">
+
+            <div class="table-header">
+
+                <div>
+                    <h2>Recent Sales</h2>
+                    <p>Latest customer transactions</p>
+                </div>
+
+                <button class="view-btn">
+                    View All
+                </button>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>#1001</td>
+
+                            <td>
+                                <div class="customer">
+
+                                    <img src="https://i.pravatar.cc/40?img=11" alt="">
+
+                                    <span>Rahul Sharma</span>
+
+                                </div>
+                            </td>
+
+                            <td>Laptop</td>
+
+                            <td>13 Jul 2026</td>
+
+                            <td>₹58,000</td>
+
+                            <td>
+                                <span class="status completed">
+                                    Completed
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>#1002</td>
+
+                            <td>
+                                <div class="customer">
+
+                                    <img src="https://i.pravatar.cc/40?img=12" alt="">
+
+                                    <span>Priya Patel</span>
+
+                                </div>
+                            </td>
+
+                            <td>Headphones</td>
+
+                            <td>12 Jul 2026</td>
+
+                            <td>₹4,500</td>
+
+                            <td>
+                                <span class="status pending">
+                                    Pending
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>#1003</td>
+
+                            <td>
+                                <div class="customer">
+
+                                    <img src="https://i.pravatar.cc/40?img=13" alt="">
+
+                                    <span>Ahmed Khan</span>
+
+                                </div>
+                            </td>
+
+                            <td>Gaming Mouse</td>
+
+                            <td>12 Jul 2026</td>
+
+                            <td>₹2,200</td>
+
+                            <td>
+                                <span class="status completed">
+                                    Completed
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>#1004</td>
+
+                            <td>
+                                <div class="customer">
+
+                                    <img src="https://i.pravatar.cc/40?img=14" alt="">
+
+                                    <span>Neha Singh</span>
+
+                                </div>
+                            </td>
+
+                            <td>Monitor</td>
+
+                            <td>11 Jul 2026</td>
+
+                            <td>₹15,999</td>
+
+                            <td>
+                                <span class="status processing">
+                                    Processing
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>#1005</td>
+
+                            <td>
+                                <div class="customer">
+
+                                    <img src="https://i.pravatar.cc/40?img=15" alt="">
+
+                                    <span>John David</span>
+
+                                </div>
+                            </td>
+
+                            <td>Keyboard</td>
+
+                            <td>10 Jul 2026</td>
+
+                            <td>₹3,800</td>
+
+                            <td>
+                                <span class="status cancelled">
+                                    Cancelled
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>#1006</td>
+
+                            <td>
+                                <div class="customer">
+
+                                    <img src="https://i.pravatar.cc/40?img=16" alt="">
+
+                                    <span>Fatima Ali</span>
+
+                                </div>
+                            </td>
+
+                            <td>Smart Watch</td>
+
+                            <td>09 Jul 2026</td>
+
+                            <td>₹9,499</td>
+
+                            <td>
+                                <span class="status completed">
+                                    Completed
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ================= PART 1B-2B STARTS BELOW ================= -->
+                 <!-- ================= BOTTOM DASHBOARD ================= -->
+
+        <section class="bottom-grid">
+
+            <!-- Recent Activity -->
+
+            <div class="activity-card">
+
+                <div class="section-title">
+
+                    <h2>Recent Activity</h2>
+
+                    <a href="#">View All</a>
+
+                </div>
+
+                <div class="activity-list">
+
+                    <div class="activity-item">
+
+                        <div class="icon blue">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+
+                        <div class="activity-text">
+
+                            <h4>New Order Received</h4>
+
+                            <p>Rahul Sharma purchased a Laptop.</p>
+
+                        </div>
+
+                        <span>2 min ago</span>
+
+                    </div>
+
+                    <div class="activity-item">
+
+                        <div class="icon green">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+
+                        <div class="activity-text">
+
+                            <h4>New User Registered</h4>
+
+                            <p>Priya Patel joined the platform.</p>
+
+                        </div>
+
+                        <span>10 min ago</span>
+
+                    </div>
+
+                    <div class="activity-item">
+
+                        <div class="icon orange">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+
+                        <div class="activity-text">
+
+                            <h4>Payment Received</h4>
+
+                            <p>₹15,999 payment completed.</p>
+
+                        </div>
+
+                        <span>35 min ago</span>
+
+                    </div>
+
+                    <div class="activity-item">
+
+                        <div class="icon red">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </div>
+
+                        <div class="activity-text">
+
+                            <h4>Order Cancelled</h4>
+
+                            <p>Order #1005 has been cancelled.</p>
+
+                        </div>
+
+                        <span>1 hour ago</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Progress Section -->
+
+            <div class="progress-card">
+
+                <h2>Performance Overview</h2>
+
+                <p>Monthly Business Performance</p>
+
+                <div class="progress-box">
+
+                    <div class="progress-title">
+
+                        <span>Sales Target</span>
+
+                        <span>85%</span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div class="progress-fill sales"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="progress-box">
+
+                    <div class="progress-title">
+
+                        <span>Customer Growth</span>
+
+                        <span>70%</span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div class="progress-fill users"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="progress-box">
+
+                    <div class="progress-title">
+
+                        <span>Revenue</span>
+
+                        <span>92%</span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div class="progress-fill revenue"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="progress-box">
+
+                    <div class="progress-title">
+
+                        <span>Orders Completed</span>
+
+                        <span>78%</span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div class="progress-fill orders"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="footer">
+
+            <p>
+                © 2026 Data Visualization Dashboard |
+                Built using HTML, CSS & JavaScript
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
